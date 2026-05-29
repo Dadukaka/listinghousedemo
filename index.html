@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="123 Maple Ave | ListingHouse.ca - Your Property's Digital Front Door">
+  <title>123 Maple Ave | ListingHouse.ca</title>
+  
+  <!-- 2026 Real Estate Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0B132B;
+      --navy-light: #1A2540;
+      --gold: #C9A66B;
+      --gold-hover: #B8945A;
+      --bg: #F6F8FA;
+      --surface: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #64748B;
+      --success: #10B981;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(11, 19, 43, 0.06);
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 40px;
+    }
+
+    .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+
+    /* Header */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 0; margin-bottom: 8px; border-bottom: 1px solid #E2E8F0;
+    }
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 1.25rem; color: var(--navy); letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--gold); }
+    .tagline { font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px; }
+
+    /* Hero */
+    .hero { margin-bottom: 24px; }
+    .address {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.65rem; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; line-height: 1.2;
+    }
+    .price { font-size: 1.25rem; font-weight: 600; color: var(--gold); margin-top: 6px; display: block; }
+
+    /* Gallery */
+    .gallery {
+      display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding: 0 16px 24px; margin: 0 -16px; scrollbar-width: none;
+    }
+    .gallery::-webkit-scrollbar { display: none; }
+    .gallery-item {
+      flex: 0 0 85%; scroll-snap-align: center; border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow); background: var(--surface); aspect-ratio: 16/10;
+    }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; }
+    .dot { width: 6px; height: 6px; background: #CBD5E1; border-radius: 50%; transition: var(--transition); }
+    .dot.active { background: var(--gold); transform: scale(1.2); }
+
+    /* Details */
+    .details {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      background: var(--surface); padding: 16px; border-radius: var(--radius);
+      box-shadow: var(--shadow); margin-bottom: 24px;
+    }
+    .detail-item { text-align: center; }
+    .detail-label { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 2px; }
+    .detail-value { font-weight: 600; color: var(--navy); font-size: 0.95rem; }
+
+    /* Lead Form */
+    .lead-card {
+      background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 20px; margin-bottom: 24px; border: 1px solid #E2E8F0;
+    }
+    .lead-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 12px; color: var(--navy); }
+    .form-group { margin-bottom: 14px; }
+    input {
+      width: 100%; padding: 12px 14px; border: 1px solid #CBD5E1; border-radius: 10px;
+      font-size: 1rem; background: #FAFAFA; transition: var(--transition);
+    }
+    input:focus { outline: none; border-color: var(--gold); background: #FFF; box-shadow: 0 0 0 3px rgba(201, 166, 107, 0.15); }
+    .btn-primary {
+      width: 100%; padding: 14px; background: var(--gold); color: var(--navy);
+      font-weight: 600; border: none; border-radius: 10px; cursor: pointer;
+      font-size: 1rem; transition: var(--transition);
+    }
+    .btn-primary:hover { background: var(--gold-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+    .success-msg { display: none; color: var(--success); font-weight: 500; text-align: center; margin-top: 10px; }
+
+    /* Video */
+    .video-section { background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); margin-bottom: 24px; }
+    .video-placeholder {
+      width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      display: flex; align-items: center; justify-content: center; color: #94A3B8; font-size: 0.9rem;
+    }
+    .video-placeholder::after { content: "▶ Virtual Tour"; background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 20px; }
+
+    /* Realtor */
+    .realtor-card {
+      display: flex; align-items: center; gap: 16px; background: var(--surface);
+      padding: 16px; border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 24px;
+    }
+    .realtor-img { width: 50px; height: 50px; border-radius: 50%; background: #E2E8F0; object-fit: cover; }
+    .realtor-info h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .realtor-info p { font-size: 0.85rem; color: var(--text-secondary); }
+    .call-btn {
+      margin-top: 10px; display: inline-block; padding: 8px 14px;
+      background: var(--navy); color: #FFF; border-radius: 8px;
+      font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: var(--transition);
+    }
+    .call-btn:hover { background: var(--navy-light); }
+
+    /* More Listings */
+    .more-section h3 { font-size: 1rem; font-weight: 600; margin-bottom: 14px; color: var(--navy); }
+    .listing-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px; background: var(--surface); border-radius: var(--radius);
+      box-shadow: var(--shadow); margin-bottom: 12px; cursor: pointer; transition: var(--transition);
+    }
+    .listing-row:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+    .listing-row .addr { font-weight: 600; font-size: 0.95rem; }
+    .listing-row .price { font-size: 0.9rem; color: var(--text-secondary); font-weight: 400; }
+
+    /* GPS Fallback Modal */
+    .gps-modal {
+      position: fixed; inset: 0; background: rgba(11, 19, 43, 0.85);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1000;
+    }
+    .gps-card {
+      background: var(--surface); padding: 24px; border-radius: var(--radius); width: 100%; max-width: 360px; text-align: center;
+    }
+    .gps-card h3 { margin-bottom: 16px; color: var(--navy); }
+    .gps-option {
+      display: block; width: 100%; padding: 12px; margin-bottom: 10px;
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px;
+      text-align: left; cursor: pointer; transition: var(--transition);
+    }
+    .gps-option:hover { border-color: var(--gold); background: #FEFCE8; }
+    .gps-option strong { display: block; color: var(--navy); }
+    .gps-option span { font-size: 0.85rem; color: var(--text-secondary); }
+
+    /* Footer */
+    footer { text-align: center; padding: 24px 0; color: var(--text-secondary); font-size: 0.75rem; border-top: 1px solid #E2E8F0; margin-top: 20px; }
+    footer a { color: var(--navy); text-decoration: none; font-weight: 500; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div>
+        <div class="logo">Listing<span>House</span>.ca</div>
+        <div class="tagline">Your Property's Digital Front Door</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 class="address">123 Maple Avenue, Toronto</h1>
+      <span class="price">$1,299,000</span>
+    </section>
+
+    <section class="gallery" id="gallery">
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" alt="Front View"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Kitchen"></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80" alt="Living Room"></div>
+    </section>
+    <div class="gallery-dots" id="dots">
+      <div class="dot active"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+
+    <section class="details">
+      <div class="detail-item"><div class="detail-label">Bedrooms</div><div class="detail-value">4</div></div>
+      <div class="detail-item"><div class="detail-label">Bathrooms</div><div class="detail-value">3</div></div>
+      <div class="detail-item"><div class="detail-label">Sq Ft</div><div class="detail-value">2,100</div></div>
+    </section>
+
+    <section class="lead-card">
+      <h2 class="lead-title">Interested in this property?</h2>
+      <form id="leadForm">
+        <div class="form-group"><input type="text" name="name" placeholder="Full Name" required autocomplete="name"></div>
+        <div class="form-group"><input type="tel" name="phone" placeholder="Phone Number" required autocomplete="tel" pattern="[0-9\-+ ]{10,}"></div>
+        <button type="submit" class="btn-primary" id="submitBtn">Get Open House Updates</button>
+      </form>
+      <div class="success-msg" id="successMsg">✅ Thank you! The realtor will contact you shortly.</div>
+    </section>
+
+    <section class="video-section">
+      <div class="video-placeholder">Virtual Tour Loading...</div>
+    </section>
+
+    <section class="realtor-card">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&h=100&q=80" alt="Realtor" class="realtor-img">
+      <div class="realtor-info">
+        <h3>Sarah Sharma, Broker</h3>
+        <p>Sharma Realty Inc. | Toronto</p>
+        <a href="tel:+14165550199" class="call-btn">Call Now</a>
+      </div>
+    </section>
+
+    <section class="more-section">
+      <h3>More Properties by Sharma Realty</h3>
+      <div class="listing-row" onclick="alert('Demo: Would open 456 Oak St page')">
+        <div class="addr">456 Oak Street</div>
+        <div class="price">$899,000</div>
+      </div>
+      <div class="listing-row" onclick="alert('Demo: Would open 789 Pine Rd page')">
+        <div class="addr">789 Pine Road</div>
+        <div class="price">$1,050,000</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Powered by <a href="#">ListingHouse.ca</a> | © 2026</p>
+  </footer>
+
+  <!-- GPS Fallback Modal -->
+  <div class="gps-modal" id="gpsModal">
+    <div class="gps-card">
+      <h3>Which property are you viewing?</h3>
+      <div class="gps-option" onclick="selectProperty('123 Maple Ave')"><strong>123 Maple Avenue</strong><span>$1,299,000 • Toronto</span></div>
+      <div class="gps-option" onclick="selectProperty('456 Oak St')"><strong>456 Oak Street</strong><span>$899,000 • Mississauga</span></div>
+      <div class="gps-option" onclick="selectProperty('789 Pine Rd')"><strong>789 Pine Road</strong><span>$1,050,000 • Vaughan</span></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Gallery Scroll Sync
+    const gallery = document.getElementById('gallery');
+    const dots = document.querySelectorAll('.dot');
+    gallery.addEventListener('scroll', () => {
+      const scrollLeft = gallery.scrollLeft;
+      const width = gallery.offsetWidth;
+      const index = Math.round(scrollLeft / (width * 0.85));
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    });
+
+    // 2. Form Submission Simulation
+    document.getElementById('leadForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const msg = document.getElementById('successMsg');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      setTimeout(() => {
+        btn.textContent = 'Submitted ✓';
+        btn.style.background = '#10B981';
+        btn.style.color = '#FFF';
+        msg.style.display = 'block';
+        this.reset();
+        // TODO: Replace with fetch() to your backend later
+        console.log('Lead captured:', { name: this.name.value, phone: this.phone.value });
+      }, 800);
+    });
+
+    // 3. GPS Smart Routing with Fallback
+    function initGPS() {
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          () => console.log('GPS allowed. Auto-routing to nearest listing.'),
+          () => document.getElementById('gpsModal').style.display = 'flex'
+        );
+      } else {
+        document.getElementById('gpsModal').style.display = 'flex';
+      }
+    }
+    function selectProperty(address) {
+      document.getElementById('gpsModal').style.display = 'none';
+      console.log(`Routing to ${address}`);
+    }
+    window.addEventListener('DOMContentLoaded', () => setTimeout(initGPS, 1000));
+  </script>
+</body>
+</html>
